@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders - TechCycle</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ftechcycle3274back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-card border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="relative">
+                        <svg class="w-10 h-10 text-primary" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Gear -->
+                            <path d="M20 12C15.58 12 12 15.58 12 20C12 24.42 15.58 28 20 28C24.42 28 28 24.42 28 20C28 15.58 24.42 12 20 12ZM20 25C17.24 25 15 22.76 15 20C15 17.24 17.24 15 20 15C22.76 15 25 17.24 25 20C25 22.76 22.76 25 20 25Z" fill="currentColor"/>
+                            <path d="M35 18H32.5C32.1 16.4 31.4 14.9 30.4 13.6L32.1 11.9C32.5 11.5 32.5 10.9 32.1 10.5L29.5 7.9C29.1 7.5 28.5 7.5 28.1 7.9L26.4 9.6C25.1 8.6 23.6 7.9 22 7.5V5C22 4.4 21.6 4 21 4H19C18.4 4 18 4.4 18 5V7.5C16.4 7.9 14.9 8.6 13.6 9.6L11.9 7.9C11.5 7.5 10.9 7.5 10.5 7.9L7.9 10.5C7.5 10.9 7.5 11.5 7.9 11.9L9.6 13.6C8.6 14.9 7.9 16.4 7.5 18H5C4.4 18 4 18.4 4 19V21C4 21.6 4.4 22 5 22H7.5C7.9 23.6 8.6 25.1 9.6 26.4L7.9 28.1C7.5 28.5 7.5 29.1 7.9 29.5L10.5 32.1C10.9 32.5 11.5 32.5 11.9 32.1L13.6 30.4C14.9 31.4 16.4 32.1 18 32.5V35C18 35.6 18.4 36 19 36H21C21.6 36 22 35.6 22 35V32.5C23.6 32.1 25.1 31.4 26.4 30.4L28.1 32.1C28.5 32.5 29.1 32.5 29.5 32.1L32.1 29.5C32.5 29.1 32.5 28.5 32.1 28.1L30.4 26.4C31.4 25.1 32.1 23.6 32.5 22H35C35.6 22 36 21.6 36 21V19C36 18.4 35.6 18 35 18Z" fill="currentColor"/>
+                            <!-- Leaf inside gear -->
+                            <path d="M20 16C18.9 16 18 16.9 18 18C18 19.1 18.9 20 20 20C21.1 20 22 19.1 22 18C22 16.9 21.1 16 20 16Z" fill="currentColor"/>
+                            <path d="M23 19C23 20.66 21.66 22 20 22C18.34 22 17 20.66 17 19C17 17.34 18.34 16 20 16C21.66 16 23 17.34 23 19Z" fill="none" stroke="#10B981" stroke-width="1.5"/>
+                            <path d="M19 18.5C19.5 18.2 20 18 20.5 18C21 18 21.5 18.2 22 18.5" stroke="#10B981" stroke-width="1" fill="none"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-xl font-bold text-text-primary">TechCycle</h1>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="home_dashboard.html" class="text-text-secondary hover:text-text-primary transition-colors">Home</a>
+                    <a href="#categories" class="text-text-secondary hover:text-text-primary transition-colors">Categories</a>
+                    <a href="sell_product.html" class="text-text-secondary hover:text-text-primary transition-colors">Sell</a>
+                    <a href="my_orders.html" class="text-primary font-medium hover:text-primary-700 transition-colors">My Orders</a>
+                </nav>
+
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-md mx-8 hidden lg:block">
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Search orders..." class="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" />
+                        <svg class="absolute left-3 top-2.5 h-5 w-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Notifications -->
+                    <button class="relative p-2 text-text-secondary hover:text-text-primary transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM10.5 3.74a6 6 0 0 1 8.25 8.98m-.75 5.78a6 6 0 0 1-8.25-8.98m0 0L12 9m-3 3l3-3m0 0l3 3M9 21H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h5m0 0V9a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 bg-error text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </button>
+
+                    <!-- User Profile -->
+                    <div class="flex items-center space-x-3">
+                        <button id="loginBtn" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition-colors btn-hover-depth">
+                            Login
+                        </button>
+                        <button id="signupBtn" class="border border-primary text-primary px-4 py-2 rounded-lg hover:bg-primary-50 transition-colors">
+                            Sign Up
+                        </button>
+                        <!-- User Avatar (hidden by default) -->
+                        <div id="userAvatar" class="hidden flex items-center space-x-2">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="User Avatar" class="w-8 h-8 rounded-full" />
+                            <span class="text-text-primary font-medium">John Doe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 text-text-secondary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <section class="mb-8 fade-in-up">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-3xl font-bold text-text-primary mb-2">My Orders</h2>
+                    <p class="text-text-secondary">Track your purchases and sales history</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="window.location.href='sell_product.html'" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors btn-hover-depth">
+                        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                        </svg>
+                        Sell Item
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 fade-in-up">
+            <div class="bg-white rounded-xl shadow-card p-6 border border-border">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-text-secondary text-sm font-medium">Total Purchases</p>
+                        <p class="text-2xl font-bold text-text-primary">$2,847.50</p>
+                    </div>
+                    <div class="bg-primary-50 p-3 rounded-lg">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center">
+                    <span class="text-success text-sm font-medium">+12.5%</span>
+                    <span class="text-text-secondary text-sm ml-2">from last month</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-card p-6 border border-border">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-text-secondary text-sm font-medium">Sales Revenue</p>
+                        <p class="text-2xl font-bold text-text-primary">$1,923.75</p>
+                    </div>
+                    <div class="bg-secondary-50 p-3 rounded-lg">
+                        <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center">
+                    <span class="text-success text-sm font-medium">+8.2%</span>
+                    <span class="text-text-secondary text-sm ml-2">from last month</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-card p-6 border border-border">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-text-secondary text-sm font-medium">Active Orders</p>
+                        <p class="text-2xl font-bold text-text-primary">7</p>
+                    </div>
+                    <div class="bg-accent-50 p-3 rounded-lg">
+                        <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center">
+                    <span class="text-warning text-sm font-medium">3 pending</span>
+                    <span class="text-text-secondary text-sm ml-2">4 in transit</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Controls -->
+        <section class="bg-white rounded-xl shadow-card p-6 mb-8 fade-in-up">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
+                <div class="flex flex-col sm:flex-row sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Date Range</label>
+                        <select id="dateFilter" class="px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                            <option value="all">All Time</option>
+                            <option value="7days">Last 7 Days</option>
+                            <option value="30days">Last 30 Days</option>
+                            <option value="90days">Last 90 Days</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Status</label>
+                        <select id="statusFilter" class="px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                            <option value="all">All Status</option>
+                            <option value="completed">Completed</option>
+                            <option value="pending">Pending</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Type</label>
+                        <select id="typeFilter" class="px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                            <option value="all">All Types</option>
+                            <option value="purchase">Purchases</option>
+                            <option value="sale">Sales</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="resetFilters" class="bg-gray-100 text-text-primary px-6 py-2 rounded-lg hover:bg-gray-200 transition-colors">
+                    <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    Reset Filters
+                </button>
+            </div>
+        </section>
+
+        <!-- Orders Tabs -->
+        <section class="mb-8 fade-in-up">
+            <div class="border-b border-border">
+                <nav class="flex space-x-8">
+                    <button id="purchasesTab" class="tab-button active py-4 px-1 border-b-2 border-primary text-primary font-medium">
+                        Purchases (12)
+                    </button>
+                    <button id="salesTab" class="tab-button py-4 px-1 border-b-2 border-transparent text-text-secondary hover:text-text-primary font-medium">
+                        Sales (8)
+                    </button>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Purchases Table -->
+        <section id="purchasesSection" class="bg-white rounded-xl shadow-card overflow-hidden fade-in-up">
+            <div class="px-6 py-4 border-b border-border">
+                <h3 class="text-lg font-semibold text-text-primary">Purchase History</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="item">
+                                Item Name
+                                <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                </svg>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="date">
+                                Date
+                                <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                </svg>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="amount">
+                                Amount
+                                <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                </svg>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="status">
+                                Status
+                                <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                </svg>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
+                                Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="purchasesTableBody" class="bg-white divide-y divide-border">
+                        <!-- Purchase rows will be dynamically inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sales Table -->
+        <section id="salesSection" class="bg-white rounded-xl shadow-card overflow-hidden fade-in-up hidden">
+            <div class="px-6 py-4 border-b border-border">
+                <h3 class="text-lg font-semibold text-text-primary">Sales History</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="item">
+                                Item Name
+                                <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                </svg>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="date">
+                                Date
+                                <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                </svg>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="amount">
+                                Amount
+                                <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                </svg>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider cursor-pointer hover:bg-gray-100" data-sort="status">
+                                Status
+                                <svg class="w-4 h-4 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                </svg>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
+                                Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesTableBody" class="bg-white divide-y divide-border">
+                        <!-- Sales rows will be dynamically inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Transaction Details Modal -->
+    <div id="transactionModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-2xl w-full shadow-modal max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-text-primary">Transaction Details</h3>
+                <button id="closeTransactionModal" class="text-text-secondary hover:text-text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="transactionDetails">
+                <!-- Transaction details will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-modal">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-text-primary">Welcome Back</h3>
+                <button id="closeLoginModal" class="text-text-secondary hover:text-text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-text-primary font-medium mb-2">Email</label>
+                    <input type="email" id="loginEmail" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="john.doe@email.com" required />
+                </div>
+                <div>
+                    <label class="block text-text-primary font-medium mb-2">Password</label>
+                    <input type="password" id="loginPassword" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="password123" required />
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary-700 transition-colors btn-hover-depth">
+                    Sign In
+                </button>
+                <p class="text-center text-text-secondary">
+                    Don't have an account? 
+                    <button type="button" id="switchToSignup" class="text-primary hover:text-primary-700 font-medium">Sign up</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-modal">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-text-primary">Join TechCycle</h3>
+                <button id="closeSignupModal" class="text-text-secondary hover:text-text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="signupForm" class="space-y-4">
+                <div>
+                    <label class="block text-text-primary font-medium mb-2">Full Name</label>
+                    <input type="text" id="signupName" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="Jane Smith" required />
+                </div>
+                <div>
+                    <label class="block text-text-primary font-medium mb-2">Email</label>
+                    <input type="email" id="signupEmail" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="jane.smith@email.com" required />
+                </div>
+                <div>
+                    <label class="block text-text-primary font-medium mb-2">Password</label>
+                    <input type="password" id="signupPassword" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="securepass456" required />
+                </div>
+                <div>
+                    <label class="block text-text-primary font-medium mb-2">Confirm Password</label>
+                    <input type="password" id="confirmPassword" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="securepass456" required />
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary-700 transition-colors btn-hover-depth">
+                    Create Account
+                </button>
+                <p class="text-center text-text-secondary">
+                    Already have an account? 
+                    <button type="button" id="switchToLogin" class="text-primary hover:text-primary-700 font-medium">Sign in</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mock transaction data
+        const purchases = [
+            {
+                id: 'P001',
+                item: 'iPhone 13 Pro',
+                date: '09/25/2025',
+                amount: 699.00,
+                status: 'delivered',
+                seller: 'TechStore Plus',
+                trackingNumber: 'TS123456789',
+                image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=100&h=100&fit=crop'
+            },
+            {
+                id: 'P002',
+                item: 'MacBook Air M2',
+                date: '09/20/2025',
+                amount: 899.00,
+                status: 'shipped',
+                seller: 'Apple Reseller',
+                trackingNumber: 'AR987654321',
+                image: 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=100&h=100&fit=crop'
+            },
+            {
+                id: 'P003',
+                item: 'Sony WH-1000XM4',
+                date: '09/18/2025',
+                amount: 199.00,
+                status: 'delivered',
+                seller: 'Audio World',
+                trackingNumber: 'AW456789123',
+                image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=100&h=100&fit=crop'
+            },
+            {
+                id: 'P004',
+                item: 'iPad Pro 11"',
+                date: '09/15/2025',
+                amount: 549.00,
+                status: 'pending',
+                seller: 'Tablet Hub',
+                trackingNumber: 'TH789123456',
+                image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=100&h=100&fit=crop'
+            },
+            {
+                id: 'P005',
+                item: 'Nintendo Switch',
+                date: '09/12/2025',
+                amount: 249.00,
+                status: 'delivered',
+                seller: 'Gaming Central',
+                trackingNumber: 'GC321654987',
+                image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=100&h=100&fit=crop'
+            }
+        ];
+
+        const sales = [
+            {
+                id: 'S001',
+                item: 'Samsung Galaxy S21',
+                date: '09/22/2025',
+                amount: 450.00,
+                status: 'completed',
+                buyer: 'Mike Johnson',
+                trackingNumber: 'MJ123789456',
+                image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=100&h=100&fit=crop'
+            },
+            {
+                id: 'S002',
+                item: 'Dell XPS 13',
+                date: '09/19/2025',
+                amount: 650.00,
+                status: 'shipped',
+                buyer: 'Sarah Wilson',
+                trackingNumber: 'SW456123789',
+                image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=100&h=100&fit=crop'
+            },
+            {
+                id: 'S003',
+                item: 'AirPods Pro',
+                date: '09/16/2025',
+                amount: 179.00,
+                status: 'completed',
+                buyer: 'David Brown',
+                trackingNumber: 'DB789456123',
+                image: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=100&h=100&fit=crop'
+            },
+            {
+                id: 'S004',
+                item: 'Google Pixel 6',
+                date: '09/10/2025',
+                amount: 399.00,
+                status: 'pending',
+                buyer: 'Lisa Davis',
+                trackingNumber: 'LD159753486',
+                image: 'https://images.pexels.com/photos/4158/apple-iphone-smartphone-desk.jpg?w=100&h=100&fit=crop'
+            }
+        ];
+
+        let currentTab = 'purchases';
+        let currentSort = { field: 'date', direction: 'desc' };
+        let currentFilters = { date: 'all', status: 'all', type: 'all' };
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTransactions();
+            initializeEventListeners();
+            initializeAnimations();
+        });
+
+        // Render transactions
+        function renderTransactions() {
+            if (currentTab === 'purchases') {
+                renderPurchases();
+            } else {
+                renderSales();
+            }
+        }
+
+        function renderPurchases() {
+            const tbody = document.getElementById('purchasesTableBody');
+            const filteredPurchases = filterAndSortTransactions(purchases, 'purchase');
+            
+            tbody.innerHTML = filteredPurchases.map((purchase, index) => `
+                <tr class="hover:bg-gray-50 transition-colors ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <img src="${purchase.image}" alt="${purchase.item}" class="w-12 h-12 rounded-lg object-cover mr-4" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                            <div>
+                                <div class="text-sm font-medium text-text-primary">${purchase.item}</div>
+                                <div class="text-sm text-text-secondary">ID: ${purchase.id}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-text-primary">${purchase.date}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-primary">$${purchase.amount.toFixed(2)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(purchase.status)}">
+                            ${purchase.status.charAt(0).toUpperCase() + purchase.status.slice(1)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm space-x-2">
+                        <button onclick="viewTransactionDetails('${purchase.id}', 'purchase')" class="text-primary hover:text-primary-700 font-medium">View Details</button>
+                        ${purchase.status === 'delivered' ? `<button onclick="reorderItem('${purchase.id}')" class="text-secondary hover:text-secondary-700 font-medium">Reorder</button>` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderSales() {
+            const tbody = document.getElementById('salesTableBody');
+            const filteredSales = filterAndSortTransactions(sales, 'sale');
+            
+            tbody.innerHTML = filteredSales.map((sale, index) => `
+                <tr class="hover:bg-gray-50 transition-colors ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <img src="${sale.image}" alt="${sale.item}" class="w-12 h-12 rounded-lg object-cover mr-4" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                            <div>
+                                <div class="text-sm font-medium text-text-primary">${sale.item}</div>
+                                <div class="text-sm text-text-secondary">ID: ${sale.id}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-text-primary">${sale.date}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-primary">$${sale.amount.toFixed(2)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(sale.status)}">
+                            ${sale.status.charAt(0).toUpperCase() + sale.status.slice(1)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm space-x-2">
+                        <button onclick="viewTransactionDetails('${sale.id}', 'sale')" class="text-primary hover:text-primary-700 font-medium">View Details</button>
+                        ${sale.status === 'completed' ? `<button onclick="relistItem('${sale.id}')" class="text-secondary hover:text-secondary-700 font-medium">Relist</button>` : ''}
+                        <button onclick="contactBuyer('${sale.id}')" class="text-accent hover:text-accent-700 font-medium">Contact</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getStatusColor(status) {
+            switch(status) {
+                case 'delivered':
+                case 'completed':
+                    return 'bg-success text-white';
+                case 'shipped':
+                    return 'bg-primary text-white';
+                case 'pending':
+                    return 'bg-warning text-white';
+                case 'cancelled':
+                    return 'bg-error text-white';
+                default:
+                    return 'bg-gray-500 text-white';
+            }
+        }
+
+        function filterAndSortTransactions(transactions, type) {
+            let filtered = transactions.filter(transaction => {
+                // Type filter
+                if (currentFilters.type !== 'all' && currentFilters.type !== type) {
+                    return false;
+                }
+                
+                // Status filter
+                if (currentFilters.status !== 'all' && transaction.status !== currentFilters.status) {
+                    return false;
+                }
+                
+                // Date filter
+                if (currentFilters.date !== 'all') {
+                    const transactionDate = new Date(transaction.date);
+                    const now = new Date();
+                    const daysDiff = Math.floor((now - transactionDate) / (1000 * 60 * 60 * 24));
+                    
+                    switch(currentFilters.date) {
+                        case '7days':
+                            if (daysDiff > 7) return false;
+                            break;
+                        case '30days':
+                            if (daysDiff > 30) return false;
+                            break;
+                        case '90days':
+                            if (daysDiff > 90) return false;
+                            break;
+                    }
+                }
+                
+                return true;
+            });
+
+            // Sort transactions
+            filtered.sort((a, b) => {
+                let aValue = a[currentSort.field];
+                let bValue = b[currentSort.field];
+                
+                if (currentSort.field === 'date') {
+                    aValue = new Date(aValue);
+                    bValue = new Date(bValue);
+                } else if (currentSort.field === 'amount') {
+                    aValue = parseFloat(aValue);
+                    bValue = parseFloat(bValue);
+                }
+                
+                if (currentSort.direction === 'asc') {
+                    return aValue > bValue ? 1 : -1;
+                } else {
+                    return aValue < bValue ? 1 : -1;
+                }
+            });
+
+            return filtered;
+        }
+
+        // Event listeners
+        function initializeEventListeners() {
+            // Tab switching
+            document.getElementById('purchasesTab').addEventListener('click', function() {
+                switchTab('purchases');
+            });
+
+            document.getElementById('salesTab').addEventListener('click', function() {
+                switchTab('sales');
+            });
+
+            // Filter controls
+            document.getElementById('dateFilter').addEventListener('change', function(e) {
+                currentFilters.date = e.target.value;
+                renderTransactions();
+            });
+
+            document.getElementById('statusFilter').addEventListener('change', function(e) {
+                currentFilters.status = e.target.value;
+                renderTransactions();
+            });
+
+            document.getElementById('typeFilter').addEventListener('change', function(e) {
+                currentFilters.type = e.target.value;
+                renderTransactions();
+            });
+
+            document.getElementById('resetFilters').addEventListener('click', function() {
+                currentFilters = { date: 'all', status: 'all', type: 'all' };
+                document.getElementById('dateFilter').value = 'all';
+                document.getElementById('statusFilter').value = 'all';
+                document.getElementById('typeFilter').value = 'all';
+                renderTransactions();
+            });
+
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                // Implement search functionality here
+                console.log('Searching for:', e.target.value);
+            });
+
+            // Sorting
+            document.querySelectorAll('th[data-sort]').forEach(header => {
+                header.addEventListener('click', function() {
+                    const field = this.dataset.sort;
+                    if (currentSort.field === field) {
+                        currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        currentSort.field = field;
+                        currentSort.direction = 'desc';
+                    }
+                    renderTransactions();
+                });
+            });
+
+            // Modal functionality
+            document.getElementById('loginBtn').addEventListener('click', () => {
+                document.getElementById('loginModal').classList.remove('hidden');
+            });
+
+            document.getElementById('closeLoginModal').addEventListener('click', () => {
+                document.getElementById('loginModal').classList.add('hidden');
+            });
+
+            document.getElementById('closeSignupModal').addEventListener('click', () => {
+                document.getElementById('signupModal').classList.add('hidden');
+            });
+
+            document.getElementById('switchToSignup').addEventListener('click', () => {
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('signupModal').classList.remove('hidden');
+            });
+
+            document.getElementById('switchToLogin').addEventListener('click', () => {
+                document.getElementById('signupModal').classList.add('hidden');
+                document.getElementById('loginModal').classList.remove('hidden');
+            });
+
+            document.getElementById('closeTransactionModal').addEventListener('click', () => {
+                document.getElementById('transactionModal').classList.add('hidden');
+            });
+
+            // Form submissions
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('loginBtn').classList.add('hidden');
+                document.getElementById('signupBtn').classList.add('hidden');
+                document.getElementById('userAvatar').classList.remove('hidden');
+                document.getElementById('userAvatar').classList.add('flex');
+            });
+
+            document.getElementById('signupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                
+                document.getElementById('signupModal').classList.add('hidden');
+                document.getElementById('loginBtn').classList.add('hidden');
+                document.getElementById('signupBtn').classList.add('hidden');
+                document.getElementById('userAvatar').classList.remove('hidden');
+                document.getElementById('userAvatar').classList.add('flex');
+            });
+
+            // Close modals on outside click
+            document.getElementById('loginModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('signupModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('transactionModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active', 'border-primary', 'text-primary');
+                btn.classList.add('border-transparent', 'text-text-secondary');
+            });
+            
+            if (tab === 'purchases') {
+                document.getElementById('purchasesTab').classList.add('active', 'border-primary', 'text-primary');
+                document.getElementById('purchasesTab').classList.remove('border-transparent', 'text-text-secondary');
+                document.getElementById('purchasesSection').classList.remove('hidden');
+                document.getElementById('salesSection').classList.add('hidden');
+            } else {
+                document.getElementById('salesTab').classList.add('active', 'border-primary', 'text-primary');
+                document.getElementById('salesTab').classList.remove('border-transparent', 'text-text-secondary');
+                document.getElementById('salesSection').classList.remove('hidden');
+                document.getElementById('purchasesSection').classList.add('hidden');
+            }
+            
+            renderTransactions();
+        }
+
+        function viewTransactionDetails(id, type) {
+            const transaction = type === 'purchase' ? 
+                purchases.find(p => p.id === id) : 
+                sales.find(s => s.id === id);
+            
+            if (!transaction) return;
+            
+            const detailsContainer = document.getElementById('transactionDetails');
+            const isPurchase = type === 'purchase';
+            
+            detailsContainer.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-4">
+                        <img src="${transaction.image}" alt="${transaction.item}" class="w-20 h-20 rounded-lg object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                        <div>
+                            <h4 class="text-xl font-semibold text-text-primary">${transaction.item}</h4>
+                            <p class="text-text-secondary">Transaction ID: ${transaction.id}</p>
+                            <p class="text-lg font-bold text-primary">$${transaction.amount.toFixed(2)}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <h5 class="font-semibold text-text-primary">Transaction Details</h5>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Date:</span>
+                                    <span class="text-text-primary">${transaction.date}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Status:</span>
+                                    <span class="px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(transaction.status)}">
+                                        ${transaction.status.charAt(0).toUpperCase() + transaction.status.slice(1)}
+                                    </span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Tracking:</span>
+                                    <span class="text-primary font-mono">${transaction.trackingNumber}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <h5 class="font-semibold text-text-primary">${isPurchase ? 'Seller' : 'Buyer'} Information</h5>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Name:</span>
+                                    <span class="text-text-primary">${isPurchase ? transaction.seller : transaction.buyer}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Rating:</span>
+                                    <div class="flex items-center">
+                                        <span class="text-warning">★★★★★</span>
+                                        <span class="text-text-secondary ml-1">(4.8)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-border pt-6">
+                        <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
+                            ${transaction.status === 'delivered' || transaction.status === 'completed' ? 
+                                `<button onclick="${isPurchase ? 'reorderItem' : 'relistItem'}('${transaction.id}')" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-700 transition-colors btn-hover-depth">
+                                    ${isPurchase ? 'Reorder Item' : 'Relist Item'}
+                                </button>` : ''
+                            }
+                            <button onclick="contact${isPurchase ? 'Seller' : 'Buyer'}('${transaction.id}')" class="border border-primary text-primary px-6 py-2 rounded-lg hover:bg-primary-50 transition-colors">
+                                Contact ${isPurchase ? 'Seller' : 'Buyer'}
+                            </button>
+                            ${transaction.status === 'shipped' ? 
+                                `<button onclick="trackPackage('${transaction.trackingNumber}')" class="border border-secondary text-secondary px-6 py-2 rounded-lg hover:bg-secondary-50 transition-colors">
+                                    Track Package
+                                </button>` : ''
+                            }
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('transactionModal').classList.remove('hidden');
+        }
+
+        function reorderItem(id) {
+            alert(`Reordering item ${id}...`);
+            document.getElementById('transactionModal').classList.add('hidden');
+        }
+
+        function relistItem(id) {
+            alert(`Relisting item ${id}...`);
+            document.getElementById('transactionModal').classList.add('hidden');
+        }
+
+        function contactSeller(id) {
+            alert(`Contacting seller for item ${id}...`);
+        }
+
+        function contactBuyer(id) {
+            alert(`Contacting buyer for item ${id}...`);
+        }
+
+        function trackPackage(trackingNumber) {
+            alert(`Tracking package ${trackingNumber}...`);
+        }
+
+        // Initialize animations
+        function initializeAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+        }
+    </script>
+
+    <style>
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .tab-button.active {
+            border-bottom-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+        
+        .btn-hover-depth:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

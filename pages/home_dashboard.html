@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechCycle - Give Your Tech a Second Life</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ftechcycle3274back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-card border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="relative">
+                        <svg class="w-10 h-10 text-primary" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Gear -->
+                            <path d="M20 12C15.58 12 12 15.58 12 20C12 24.42 15.58 28 20 28C24.42 28 28 24.42 28 20C28 15.58 24.42 12 20 12ZM20 25C17.24 25 15 22.76 15 20C15 17.24 17.24 15 20 15C22.76 15 25 17.24 25 20C25 22.76 22.76 25 20 25Z" fill="currentColor"/>
+                            <path d="M35 18H32.5C32.1 16.4 31.4 14.9 30.4 13.6L32.1 11.9C32.5 11.5 32.5 10.9 32.1 10.5L29.5 7.9C29.1 7.5 28.5 7.5 28.1 7.9L26.4 9.6C25.1 8.6 23.6 7.9 22 7.5V5C22 4.4 21.6 4 21 4H19C18.4 4 18 4.4 18 5V7.5C16.4 7.9 14.9 8.6 13.6 9.6L11.9 7.9C11.5 7.5 10.9 7.5 10.5 7.9L7.9 10.5C7.5 10.9 7.5 11.5 7.9 11.9L9.6 13.6C8.6 14.9 7.9 16.4 7.5 18H5C4.4 18 4 18.4 4 19V21C4 21.6 4.4 22 5 22H7.5C7.9 23.6 8.6 25.1 9.6 26.4L7.9 28.1C7.5 28.5 7.5 29.1 7.9 29.5L10.5 32.1C10.9 32.5 11.5 32.5 11.9 32.1L13.6 30.4C14.9 31.4 16.4 32.1 18 32.5V35C18 35.6 18.4 36 19 36H21C21.6 36 22 35.6 22 35V32.5C23.6 32.1 25.1 31.4 26.4 30.4L28.1 32.1C28.5 32.5 29.1 32.5 29.5 32.1L32.1 29.5C32.5 29.1 32.5 28.5 32.1 28.1L30.4 26.4C31.4 25.1 32.1 23.6 32.5 22H35C35.6 22 36 21.6 36 21V19C36 18.4 35.6 18 35 18Z" fill="currentColor"/>
+                            <!-- Leaf inside gear -->
+                            <path d="M20 16C18.9 16 18 16.9 18 18C18 19.1 18.9 20 20 20C21.1 20 22 19.1 22 18C22 16.9 21.1 16 20 16Z" fill="currentColor"/>
+                            <path d="M23 19C23 20.66 21.66 22 20 22C18.34 22 17 20.66 17 19C17 17.34 18.34 16 20 16C21.66 16 23 17.34 23 19Z" fill="none" stroke="#10B981" stroke-width="1.5"/>
+                            <path d="M19 18.5C19.5 18.2 20 18 20.5 18C21 18 21.5 18.2 22 18.5" stroke="#10B981" stroke-width="1" fill="none"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-xl font-bold text-text-primary">TechCycle</h1>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="home_dashboard.html" class="text-primary font-medium hover:text-primary-700 transition-colors">Home</a>
+                    <a href="#categories" class="text-text-secondary hover:text-text-primary transition-colors">Categories</a>
+                    <a href="sell_product.html" class="text-text-secondary hover:text-text-primary transition-colors">Sell</a>
+                    <a href="my_orders.html" class="text-text-secondary hover:text-text-primary transition-colors">My Orders</a>
+                </nav>
+
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-md mx-8 hidden lg:block">
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Search electronics..." class="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" />
+                        <svg class="absolute left-3 top-2.5 h-5 w-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Notifications -->
+                    <button class="relative p-2 text-text-secondary hover:text-text-primary transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM10.5 3.74a6 6 0 0 1 8.25 8.98m-.75 5.78a6 6 0 0 1-8.25-8.98m0 0L12 9m-3 3l3-3m0 0l3 3M9 21H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h5m0 0V9a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 bg-error text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </button>
+
+                    <!-- User Profile -->
+                    <div class="flex items-center space-x-3">
+                        <button id="loginBtn" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition-colors btn-hover-depth">
+                            Login
+                        </button>
+                        <button id="signupBtn" class="border border-primary text-primary px-4 py-2 rounded-lg hover:bg-primary-50 transition-colors">
+                            Sign Up
+                        </button>
+                        <!-- User Avatar (hidden by default) -->
+                        <div id="userAvatar" class="hidden flex items-center space-x-2">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="User Avatar" class="w-8 h-8 rounded-full" />
+                            <span class="text-text-primary font-medium">John Doe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 text-text-secondary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl p-8 md:p-12 my-8 fade-in-up">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold text-text-primary mb-6">
+                    Give Your Tech a <span class="text-primary">Second Life</span>
+                </h2>
+                <p class="text-xl text-text-secondary mb-8 max-w-2xl mx-auto">
+                    Join the sustainable tech revolution. Buy and sell quality second-hand electronics while reducing e-waste and saving money.
+                </p>
+                <button onclick="window.location.href='sell_product.html'" class="bg-primary text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-primary-700 transition-all btn-hover-depth">
+                    Sell Now
+                </button>
+            </div>
+        </section>
+
+        <!-- Category Filters -->
+        <section id="categories" class="my-12 fade-in-up">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-text-primary">Shop by Category</h3>
+                <button id="resetFilters" class="text-primary hover:text-primary-700 transition-colors font-medium">
+                    Reset Filters
+                </button>
+            </div>
+            <div class="flex space-x-4 overflow-x-auto pb-4 scrollbar-hide">
+                <button class="category-filter active bg-primary text-white px-6 py-3 rounded-full whitespace-nowrap hover-scale transition-all" data-category="all">
+                    All Categories
+                </button>
+                <button class="category-filter bg-white border border-border text-text-primary px-6 py-3 rounded-full whitespace-nowrap hover:bg-gray-50 hover-scale transition-all" data-category="smartphones">
+                    Smartphones
+                </button>
+                <button class="category-filter bg-white border border-border text-text-primary px-6 py-3 rounded-full whitespace-nowrap hover:bg-gray-50 hover-scale transition-all" data-category="laptops">
+                    Laptops
+                </button>
+                <button class="category-filter bg-white border border-border text-text-primary px-6 py-3 rounded-full whitespace-nowrap hover:bg-gray-50 hover-scale transition-all" data-category="tablets">
+                    Tablets
+                </button>
+                <button class="category-filter bg-white border border-border text-text-primary px-6 py-3 rounded-full whitespace-nowrap hover:bg-gray-50 hover-scale transition-all" data-category="gaming">
+                    Gaming
+                </button>
+                <button class="category-filter bg-white border border-border text-text-primary px-6 py-3 rounded-full whitespace-nowrap hover:bg-gray-50 hover-scale transition-all" data-category="audio">
+                    Audio
+                </button>
+                <button class="category-filter bg-white border border-border text-text-primary px-6 py-3 rounded-full whitespace-nowrap hover:bg-gray-50 hover-scale transition-all" data-category="accessories">
+                    Accessories
+                </button>
+            </div>
+        </section>
+
+        <!-- Recommended For You Section -->
+        <section class="my-16 fade-in-up">
+            <div class="bg-accent-50 rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-text-primary mb-8">Recommended For You</h3>
+                <div id="recommendedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Product cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Today's Deals Section -->
+        <section class="my-16 fade-in-up">
+            <div class="bg-secondary-50 rounded-2xl p-8">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-2xl font-bold text-text-primary">Today's Deals</h3>
+                    <span class="bg-error text-white px-3 py-1 rounded-full text-sm font-medium">Limited Time</span>
+                </div>
+                <div id="dealsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Deal cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-modal">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-text-primary">Welcome Back</h3>
+                <button id="closeLoginModal" class="text-text-secondary hover:text-text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-text-primary font-medium mb-2">Email</label>
+                    <input type="email" id="loginEmail" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="Enter your email" required />
+                </div>
+                <div>
+                    <label class="block text-text-primary font-medium mb-2">Password</label>
+                    <input type="password" id="loginPassword" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="Enter your password" required />
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary-700 transition-colors btn-hover-depth">
+                    Sign In
+                </button>
+                <p class="text-center text-text-secondary">
+                    Don't have an account? 
+                    <button type="button" id="switchToSignup" class="text-primary hover:text-primary-700 font-medium">Sign up</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-modal">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-text-primary">Join TechCycle</h3>
+                <button id="closeSignupModal" class="text-text-secondary hover:text-text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="signupForm" class="space-y-4">
+                <div>
+                    <label class="block text-text-primary font-medium mb-2">Full Name</label>
+                    <input type="text" id="signupName" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="Enter your full name" required />
+                </div>
+                <div>
+                    <label class="block text-text-primary font-medium mb-2">Email</label>
+                    <input type="email" id="signupEmail" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="Enter your email" required />
+                </div>
+                <div>
+                    <label class="block text-text-primary font-medium mb-2">Password</label>
+                    <input type="password" id="signupPassword" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="Create a password" required />
+                </div>
+                <div>
+                    <label class="block text-text-primary font-medium mb-2">Confirm Password</label>
+                    <input type="password" id="confirmPassword" class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="Confirm your password" required />
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary-700 transition-colors btn-hover-depth">
+                    Create Account
+                </button>
+                <p class="text-center text-text-secondary">
+                    Already have an account? 
+                    <button type="button" id="switchToLogin" class="text-primary hover:text-primary-700 font-medium">Sign in</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mock product data
+        const products = [
+            {
+                id: 1,
+                name: "iPhone 13 Pro",
+                category: "smartphones",
+                condition: "Excellent",
+                price: 699,
+                image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=300&h=300&fit=crop",
+                type: "recommended"
+            },
+            {
+                id: 2,
+                name: "MacBook Air M2",
+                category: "laptops",
+                condition: "Like New",
+                price: 899,
+                image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=300&h=300&fit=crop",
+                type: "recommended"
+            },
+            {
+                id: 3,
+                name: "iPad Pro 11\"",
+                category: "tablets",
+                condition: "Good",
+                price: 549,
+                image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300&h=300&fit=crop",
+                type: "deal"
+            },
+            {
+                id: 4,
+                name: "Sony WH-1000XM4",
+                category: "audio",
+                condition: "Excellent",
+                price: 199,
+                image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=300&fit=crop",
+                type: "recommended"
+            },
+            {
+                id: 5,
+                name: "Nintendo Switch",
+                category: "gaming",
+                condition: "Good",
+                price: 249,
+                image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=300&fit=crop",
+                type: "deal"
+            },
+            {
+                id: 6,
+                name: "Samsung Galaxy S22",
+                category: "smartphones",
+                condition: "Very Good",
+                price: 599,
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300&h=300&fit=crop",
+                type: "deal"
+            },
+            {
+                id: 7,
+                name: "Dell XPS 13",
+                category: "laptops",
+                condition: "Excellent",
+                price: 799,
+                image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&h=300&fit=crop",
+                type: "recommended"
+            },
+            {
+                id: 8,
+                name: "AirPods Pro",
+                category: "audio",
+                condition: "Like New",
+                price: 179,
+                image: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=300&h=300&fit=crop",
+                type: "deal"
+            }
+        ];
+
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            initializeEventListeners();
+            initializeAnimations();
+        });
+
+        // Render products
+        function renderProducts() {
+            const recommendedProducts = products.filter(p => p.type === 'recommended');
+            const dealProducts = products.filter(p => p.type === 'deal');
+
+            renderProductGrid('recommendedGrid', recommendedProducts);
+            renderProductGrid('dealsGrid', dealProducts);
+        }
+
+        function renderProductGrid(containerId, productList) {
+            const container = document.getElementById(containerId);
+            const filteredProducts = filterProducts(productList);
+            
+            container.innerHTML = filteredProducts.map(product => `
+                <div class="product-card bg-white rounded-xl shadow-card hover:shadow-modal transition-all hover-scale cursor-pointer" data-category="${product.category}">
+                    <div class="aspect-square overflow-hidden rounded-t-xl">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-semibold text-text-primary mb-2">${product.name}</h4>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-sm px-2 py-1 rounded-full ${getConditionColor(product.condition)}">${product.condition}</span>
+                            <span class="text-lg font-bold text-primary">$${product.price}</span>
+                        </div>
+                        <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary-700 transition-colors btn-hover-depth">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getConditionColor(condition) {
+            switch(condition) {
+                case 'Like New': return 'bg-success text-white';
+                case 'Excellent': return 'bg-secondary text-white';
+                case 'Very Good': return 'bg-primary text-white';
+                case 'Good': return 'bg-warning text-white';
+                default: return 'bg-gray-500 text-white';
+            }
+        }
+
+        function filterProducts(productList) {
+            return productList.filter(product => {
+                const matchesCategory = currentFilter === 'all' || product.category === currentFilter;
+                const matchesSearch = searchQuery === '' || 
+                    product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    product.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+        }
+
+        // Event listeners
+        function initializeEventListeners() {
+            // Category filters
+            document.querySelectorAll('.category-filter').forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active state
+                    document.querySelectorAll('.category-filter').forEach(btn => {
+                        btn.classList.remove('active', 'bg-primary', 'text-white');
+                        btn.classList.add('bg-white', 'border', 'border-border', 'text-text-primary');
+                    });
+                    
+                    this.classList.add('active', 'bg-primary', 'text-white');
+                    this.classList.remove('bg-white', 'border', 'border-border', 'text-text-primary');
+                    
+                    currentFilter = this.dataset.category;
+                    renderProducts();
+                });
+            });
+
+            // Reset filters
+            document.getElementById('resetFilters').addEventListener('click', function() {
+                currentFilter = 'all';
+                searchQuery = '';
+                document.getElementById('searchInput').value = '';
+                
+                // Reset active category
+                document.querySelectorAll('.category-filter').forEach(btn => {
+                    btn.classList.remove('active', 'bg-primary', 'text-white');
+                    btn.classList.add('bg-white', 'border', 'border-border', 'text-text-primary');
+                });
+                document.querySelector('[data-category="all"]').classList.add('active', 'bg-primary', 'text-white');
+                document.querySelector('[data-category="all"]').classList.remove('bg-white', 'border', 'border-border', 'text-text-primary');
+                
+                renderProducts();
+            });
+
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                searchQuery = e.target.value;
+                renderProducts();
+            });
+
+            // Modal functionality
+            document.getElementById('loginBtn').addEventListener('click', () => {
+                document.getElementById('loginModal').classList.remove('hidden');
+            });
+
+            document.getElementById('signupBtn').addEventListener('click', () => {
+                document.getElementById('signupModal').classList.remove('hidden');
+            });
+
+            document.getElementById('closeLoginModal').addEventListener('click', () => {
+                document.getElementById('loginModal').classList.add('hidden');
+            });
+
+            document.getElementById('closeSignupModal').addEventListener('click', () => {
+                document.getElementById('signupModal').classList.add('hidden');
+            });
+
+            document.getElementById('switchToSignup').addEventListener('click', () => {
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('signupModal').classList.remove('hidden');
+            });
+
+            document.getElementById('switchToLogin').addEventListener('click', () => {
+                document.getElementById('signupModal').classList.add('hidden');
+                document.getElementById('loginModal').classList.remove('hidden');
+            });
+
+            // Form submissions
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Mock authentication
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('loginBtn').classList.add('hidden');
+                document.getElementById('signupBtn').classList.add('hidden');
+                document.getElementById('userAvatar').classList.remove('hidden');
+                document.getElementById('userAvatar').classList.add('flex');
+            });
+
+            document.getElementById('signupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                
+                // Mock registration
+                document.getElementById('signupModal').classList.add('hidden');
+                document.getElementById('loginBtn').classList.add('hidden');
+                document.getElementById('signupBtn').classList.add('hidden');
+                document.getElementById('userAvatar').classList.remove('hidden');
+                document.getElementById('userAvatar').classList.add('flex');
+            });
+
+            // Close modals on outside click
+            document.getElementById('loginModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('signupModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+        }
+
+        // Initialize animations
+        function initializeAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+        }
+    </script>
+
+    <style>
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .product-card {
+            transition: all 0.3s ease-out;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
